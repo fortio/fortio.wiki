@@ -1,15 +1,29 @@
-* How do I start the http server on port 80 ?
+#### How do I start the http server on port 80 ?
 ```
 sudo setcap 'cap_net_bind_service=+ep' `which fortio`
 fortio server --http-port 80
 ```
 
-* While using the web UI, I see `Unable to save ...` errors 
+#### While using the web UI, I see `Unable to save ...` errors 
 
-If you want fortio to save you need to have the default `-data-path` exist and be writable:
-```
-sudo mkdir -p /var/lib/istio/fortio
-sudo chmod 1777 /var/lib/istio/fortio
-```
+  If you want fortio to save you need to have the default `-data-path` exist and be writable:
+  ```
+  sudo mkdir -p /var/lib/istio/fortio
+  sudo chmod 1777 /var/lib/istio/fortio
+  ```
 
-Since 0.4.2 the go get version uses the current directory for storing/reading JSON results
+  Since 0.4.2 the go get version uses the current directory for storing/reading JSON results
+
+#### How is Fortio different from [wrk](https://github.com/wg/wrk)
+
+  - Fortio can run at fixed QPS, not just "max". The most meaningful latency data comparison is typically done at a set load, as opposed to "as fast as possible". `fortio -qps 1000` will run at 1k requests per second for instance.
+
+  - Fortio is not only a load generation tool but also a server, that let's you test proxies, ingresses and other system while keeping the dependencies minimal and reliable
+
+  - Fortio can generate grpc load in addition to optimized http1.1; and standard go tls and http2.
+
+  - Fortio is also a go library, you can integrate it easily in your go code/tests, [see this example](https://github.com/istio/istio/blob/0.3.0/tests/e2e/tests/mixer/mixer_test.go#L496-L506). It doesn't have any dependencies beside go itself and grpc (for the optional grpc tests)
+
+  - Fortio's includes powerful and battle tested [stats and histogram code](https://github.com/istio/fortio/blob/master/stats/stats.go) 
+
+  - Fortio's integrates a simple yet powerful web UI to trigger test and graph and compare results (uses [Chart.js](https://github.com/chartjs/Chart.js))
