@@ -14,7 +14,7 @@ fortio server --http-port 80
 
   Since 0.4.2 the go get version uses the current directory for storing/reading JSON results
 
-#### How is Fortio different from [wrk](https://github.com/wg/wrk)
+#### How is Fortio different from [wrk](https://github.com/wg/wrk)?
 
   - Fortio can run at fixed QPS, not just "max". The most meaningful latency data comparison is typically done at a set load, as opposed to "as fast as possible". `fortio -qps 1000` will run at 1k requests per second for instance.
 
@@ -28,7 +28,7 @@ fortio server --http-port 80
 
   - Fortio's integrates a simple yet powerful web UI to trigger test and graph and compare results (uses [Chart.js](https://github.com/chartjs/Chart.js))
 
-### How is it different from [httpbin](https://github.com/kennethreitz/httpbin)
+### How is it different from [httpbin](https://github.com/kennethreitz/httpbin)?
 
   - Fortio server side is not as powerful and varied as httpbin in general as it is meant as a load and performance testing client and server, not a general http protocol server.
 
