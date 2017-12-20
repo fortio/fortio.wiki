@@ -27,3 +27,17 @@ fortio server --http-port 80
   - Fortio's includes powerful and battle tested [stats and histogram code](https://github.com/istio/fortio/blob/master/stats/stats.go) 
 
   - Fortio's integrates a simple yet powerful web UI to trigger test and graph and compare results (uses [Chart.js](https://github.com/chartjs/Chart.js))
+
+### How is it different from [httpbin][https://github.com/kennethreitz/httpbin]
+
+  - Fortio server side is not as powerful and varied as httpbin in general as it is meant as a load and performance testing client and server, not a general http protocol server.
+
+  - As mentioned in the previous question, Fortio contains a client generation and simple yet powerful web UI to trigger test and graph and compare results
+
+  - Fortio can delay responses to it's default echo handler to any go duration, e.g. "delay=250us"
+
+  - Fortio can generate probabilistically programmed http return code e.g "status=503:0.5,429:1.5" will return ~ 98% of normal 200 success and 0.5% of 503 and 1.5% of 429 simulated http error codes.
+
+  - Those 2 features above can be combined in a single request.
+
+  - Fortio has a handy text/human readable /debug endpoint echoing back all the request and more.
