@@ -32,7 +32,7 @@ fortio server --http-port 80
 
   - Fortio server side is not as powerful and varied as httpbin in general as it is meant as a load and performance testing client and server, not a general http protocol server.
 
-  - As mentioned in the previous question, Fortio contains a client generation and simple yet powerful web UI to trigger test and graph and compare results
+  - As mentioned in the [previous question](https://github.com/istio/fortio/wiki/FAQ#how-is-fortio-different-from-wrk), Fortio contains a client generation and simple yet powerful web UI to trigger test and graph and compare results
 
   - Fortio can delay responses to it's default echo handler to any go duration, e.g. "delay=250us"
 
