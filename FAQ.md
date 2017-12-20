@@ -28,7 +28,7 @@ fortio server --http-port 80
 
   - Fortio's integrates a simple yet powerful web UI to trigger test and graph and compare results (uses [Chart.js](https://github.com/chartjs/Chart.js))
 
-### How is it different from [httpbin](https://github.com/kennethreitz/httpbin)?
+#### How is it different from [httpbin](https://github.com/kennethreitz/httpbin)?
 
   - Fortio server side is not as powerful and varied as httpbin in general as it is meant as a load and performance testing client and server, not a general http protocol server.
 
