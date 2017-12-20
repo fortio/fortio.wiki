@@ -1,4 +1,4 @@
-#### How do I start the http server on port 80 ?
+#### How do I start the http server on port 80?
 ```
 sudo setcap 'cap_net_bind_service=+ep' `which fortio`
 fortio server --http-port 80
