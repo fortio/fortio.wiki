@@ -4,16 +4,6 @@ sudo setcap 'cap_net_bind_service=+ep' `which fortio`
 fortio server --http-port 80
 ```
 
-#### While using the web UI, I see `Unable to save ...` errors 
-
-  If you want fortio to save you need to have the default `-data-path` exist and be writable:
-  ```
-  sudo mkdir -p /var/lib/istio/fortio
-  sudo chmod 1777 /var/lib/istio/fortio
-  ```
-
-  Since 0.4.2 the go get version uses the current directory for storing/reading JSON results
-
 #### How is Fortio different from [wrk](https://github.com/wg/wrk)?
 
   - Fortio can run at fixed QPS, not just "max". The most meaningful latency data comparison is typically done at a set load, as opposed to "as fast as possible". `fortio -qps 1000` will run at 1k requests per second for instance.
@@ -41,3 +31,13 @@ fortio server --http-port 80
   - Those 2 features above can be combined in a single request.
 
   - Fortio has a handy text/human readable /debug endpoint echoing back all the request and more.
+
+#### While using the web UI, I see `Unable to save ...` errors 
+
+  If you want fortio to save you need to have the default `-data-path` exist and be writable:
+  ```
+  sudo mkdir -p /var/lib/istio/fortio
+  sudo chmod 1777 /var/lib/istio/fortio
+  ```
+
+  Since 0.4.2 the go get version uses the current directory for storing/reading JSON results
