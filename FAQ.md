@@ -24,9 +24,9 @@ fortio server --http-port 80
 
   - As mentioned in the [previous question](https://github.com/istio/fortio/wiki/FAQ#how-is-fortio-different-from-wrk), Fortio contains a client generation and simple yet powerful web UI to trigger test and graph and compare results
 
-  - Fortio can delay responses to it's default echo handler to any go duration, e.g. "delay=250us"
-
   - Fortio can generate probabilistically programmed http return code e.g "status=503:0.5,429:1.5" will return ~ 98% of normal 200 success and 0.5% of 503 and 1.5% of 429 simulated http error codes.
+
+  - Fortio can delay responses to it's default echo handler to any go duration, and since 0.6.0, with percentage of distribution, e.g. "delay=250us" or "delay=1ms:10%,7ms:1%"
 
   - Those 2 features above can be combined in a single request.
 
