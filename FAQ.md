@@ -50,6 +50,7 @@ fortio server --http-port 80
   Fortio use vanity package URLs (istio.io/fortio) - so when you fork https://github.com/istio/fortio (click the upper right 'Fork' button, and 'Star' it too while you are at it ;-) ) you want to place
   your fork in `~/go/src/istio.io/fortio` (like it happens automatically when you do `go get istio.io/fortio`)
 
-  From there you should be able to "go install ." and run fortio. Don't forget to test and follow the
+  From there you should be able to `go install .` and run `fortio` (you need to put ~/go/bin in your PATH).
+  Don't forget to test and follow the
   other steps in the Readme [Contributing](https://github.com/istio/fortio/blob/master/README.md#contributing)
   section
