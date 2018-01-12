@@ -41,3 +41,15 @@ fortio server --http-port 80
   ```
 
   Since 0.4.2 the go get version uses the current directory for storing/reading JSON results
+
+#### How do I get started contributing to fortio?
+
+  Fortio is written in Go (plus some html5 and javascript for the optional UI) so you first
+  need to [Install go](https://golang.org/doc/install) (golang 1.8 or later)
+
+  Fortio use vanity package URLs (istio.io/fortio) - so when you fork https://github.com/istio/fortio (click the upper right 'Fork' button, and 'Star' it too while you are at it ;-) ) you want to place
+  your fork in `~/go/src/istio.io/fortio` (like it happens automatically when you do `go get istio.io/fortio`)
+
+  From there you should be able to "go install ." and run fortio. Don't forget to test and follow the
+  other steps in the Readme [Contributing](https://github.com/istio/fortio/blob/master/README.md#contributing)
+  section
