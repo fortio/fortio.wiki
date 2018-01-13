@@ -50,7 +50,7 @@ or until interrupted.
   Fortio is written in Go (plus some html5 and javascript for the optional UI) so you first
   need to [Install go](https://golang.org/doc/install) (golang 1.8 or later)
 
-  Fortio use vanity package URLs (istio.io/fortio) - so when you fork https://github.com/istio/fortio (click the upper right 'Fork' button, and 'Star' it too while you are at it ;-) ) you want to place
+  Fortio uses a short [vanity](https://golang.org/cmd/go/#hdr-Remote_import_paths) package URLs (istio.io/fortio) - so when you fork https://github.com/istio/fortio (click the upper right 'Fork' button, and 'Star' it too while you are at it ;-) ) you need to place
   your fork in `~/go/src/istio.io/fortio` (like it happens automatically when you do `go get istio.io/fortio`)
 
   From there you should be able to `go install .` and run `fortio` (you need to put ~/go/bin in your PATH).
