@@ -8,6 +8,9 @@ fortio server --http-port 80
 
   - Fortio can run at fixed QPS, not just "max". The most meaningful latency data comparison is typically done at a set load, as opposed to "as fast as possible". `fortio -qps 1000` will run at 1k requests per second for instance.
 
+  - Fortio can run for an exact number of calls (useful for functional metrics test), for a duration, 
+or until interrupted.
+
   - Fortio is not only a load generation tool but also a server, that let's you test proxies, ingresses and other system while keeping the dependencies minimal and reliable
 
   - Fortio can generate grpc load in addition to optimized http1.1; and standard go tls and http2.
