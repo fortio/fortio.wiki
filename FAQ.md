@@ -57,3 +57,11 @@ or until interrupted.
   Don't forget to test and follow the
   other steps in the Readme [Contributing](https://github.com/istio/fortio/blob/master/README.md#contributing)
   section
+
+#### I ran `make webtest` and it failed...
+
+If you see something like
+```
+Error parsing reference: "istio/fortio.build:v5 as build" is not a valid repository/tag
+```
+it means your docker version is too old to understand [multistage builds](https://docs.docker.com/develop/develop-images/multistage-build/). Please [upgrade](https://www.docker.com/community-edition#/download) to docker CE 17.05 or newer. 
