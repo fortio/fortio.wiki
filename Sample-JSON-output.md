@@ -1,4 +1,6 @@
-Sample JSON result:
+You can find more recent examples on https://fortio.istio.io/data/
+
+Or here is an early sample JSON result:
 
 ```JSON
 {
