@@ -43,7 +43,7 @@ Clearly that's not going to give you the best throughput or latency or meaningfu
 
 So for a production environment I recommend you use a lot more connections (and the higher your latency the higher the number of connections is needed to maximize throughput) - a good starting point would be 2-4x the number of cores. Or start with `-c 32` at least.
 
-To get an idea of what your system can do, try `-qps 0` to test at max qps for a short period of time (`-t 30s` to run for 30s); then run at ~75% of that qps; eg if you get 10k from running at max, try `-qps 7500` to get an idea of the "warm not but not crazy hot" latencies to expect for your system. Be careful to check you don't get warnings about sleep falling behind (which means that fortio+your system can't sustain that qps divided equally across the requested number of connections).
+To get an idea of what your system can do, try `-qps 0` to test at max qps for a short period of time (`-t 30s` to run for 30s); then run at ~75% of that qps; e.g. if you get 10k from running at max, try `-qps 7500` to get an idea of the "warm not but not crazy hot" latencies to expect for your system. Then run for a longer duration (at least 5 minutes: `-t 5min`). Be careful to check you don't get warnings about sleep falling behind (which means that fortio+your system can't sustain that qps divided equally across the requested number of connections).
 
 If using the command line, don't forget to use `-a` to auto save the json results in the current data directory. And to use labels `-labels "x y z"` so the file name and the json include some description of your run. You can later run `fortio report` to browse graphically your results.
 
