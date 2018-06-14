@@ -35,6 +35,22 @@ or until interrupted.
 
   - Fortio has a handy text/human readable /debug endpoint echoing back all the request and more.
 
+#### I want to get the best results, what flags should I pass?
+
+The default values for fortio as a load generator are set such as someone trying `fortio load some.web.site` doesn't actually generate overwhelming traffic: by default it only creates 8 connections and runs at 8 qps for 5 seconds, so it makes 1 request per second per connection, ie 5 requests on each connection for a total of 40.
+
+Clearly that's not going to give you the best throughput or latency or meaningful histograms
+
+So for a production environment I recommend you use a lot more connections (and the higher your latency the higher the number of connections is needed to maximize throughput) - a good starting point would be 2-4x the number of cores. Or start with `-c 32` at least.
+
+To get an idea of what your system can do, try `-qps 0` to test at max qps for a short period of time (`-t 30s` to run for 30s); then run at ~75% of that qps; eg if you get 10k from running at max, try `-qps 7500` to get an idea of the "warm not but not crazy hot" latencies to expect for your system. Be careful to check you don't get warnings about sleep falling behind (which means that fortio+your system can't sustain that qps divided equally across the requested number of connections).
+
+If using the command line, don't forget to use `-a` to auto save the json results in the current data directory. And to use labels `-labels "x y z"` so the file name and the json include some description of your run. You can later run `fortio report` to browse graphically your results.
+
+#### My histogram graphs are blocky / not many data points ?
+
+This question is a subset of the above, you need to pass the histogram resolution that matches the range of response time your environment produces otherwise if you have a low latency it may all fall in the default 1ms bucket resolution. A rule of thumb would be to use 1/10th of you average latency, so for 1ms use `-r 0.0001` (the resolution unit is in SI seconds)
+
 #### While using the web UI, I see `Unable to save ...` errors 
 
   If you want fortio to save you need to have the default `-data-path` exist and be writable:
@@ -64,4 +80,4 @@ If you see something like
 ```
 Error parsing reference: "istio/fortio.build:v5 as build" is not a valid repository/tag
 ```
-it means your docker version is too old to understand [multistage builds](https://docs.docker.com/develop/develop-images/multistage-build/). Please [upgrade](https://www.docker.com/community-edition#/download) to docker CE 17.05 or newer. 
+it means your docker version is too old to understand [multistage builds](https://docs.docker.com/develop/develop-images/multistage-build/). Please [upgrade](https://www.docker.com/community-edition#/download) to docker CE 17.05 or newer.
