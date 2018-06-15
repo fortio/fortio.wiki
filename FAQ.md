@@ -1,8 +1,3 @@
-#### How do I start the http server on port 80?
-```
-sudo setcap 'cap_net_bind_service=+ep' `which fortio`
-fortio server --http-port 80
-```
 
 #### How is Fortio different from [wrk](https://github.com/wg/wrk)?
 
@@ -50,6 +45,12 @@ If using the command line, don't forget to use `-a` to auto save the json result
 #### My histogram graphs are blocky / not many data points ?
 
 This question is a subset of the above, you need to pass the histogram resolution that matches the range of response time your environment produces otherwise if you have a low latency it may all fall in the default 1ms bucket resolution. A rule of thumb would be to use 1/10th of you average latency, so for 1ms use `-r 0.0001` (the resolution unit is in SI seconds)
+
+#### How do I start the http server on port 80?
+```
+sudo setcap 'cap_net_bind_service=+ep' `which fortio`
+fortio server --http-port 80
+```
 
 #### While using the web UI, I see `Unable to save ...` errors 
 
