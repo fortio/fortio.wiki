@@ -34,13 +34,15 @@ or until interrupted.
 
 The default values for fortio as a load generator are set such as someone trying `fortio load some.web.site` doesn't actually generate overwhelming traffic: by default it only creates 8 connections and runs at 8 qps for 5 seconds, so it makes 1 request per second per connection, ie 5 requests on each connection for a total of 40.
 
-Clearly that's not going to give you the best throughput or latency or meaningful histograms
+Clearly that's not going to give you the best throughput or latency or meaningful histograms.
 
-So for a production environment I recommend you use a lot more connections (and the higher your latency the higher the number of connections is needed to maximize throughput) - a good starting point would be 2-4x the number of cores. Or start with `-c 32` at least.
+So for a production environment I recommend you use a lot more connections (and the higher your latency the higher the number of connections is needed to maximize throughput - remember that the maximum throughput you can get from 1 connection is 1/latency; ie if your typical latency is 50ms, you can only ever do 20qps (1/0.050) per connection). A good starting point would be 2-4x the number of cores. Or start with `-c 32` at least.
 
 To get an idea of what your system can do, try `-qps 0` to test at max qps for a short period of time (`-t 30s` to run for 30s); then run at ~75% of that qps; e.g. if you get 10k from running at max, try `-qps 7500` to get an idea of the "warm not but not crazy hot" latencies to expect for your system. Then run for a longer duration (at least 5 minutes: `-t 5min`). Be careful to check you don't get warnings about sleep falling behind (which means that fortio+your system can't sustain that qps divided equally across the requested number of connections).
 
 If using the command line, don't forget to use `-a` to auto save the json results in the current data directory. And to use labels `-labels "x y z"` so the file name and the json include some description of your run. You can later run `fortio report` to browse graphically your results.
+
+Please be responsible and not use Fortio across internet links you do not own or pay for. Fortio is mean for local/nearby (network wise) testing of your high performance services, not over slow internet or vpn or shared links that would get swamped when using high qps. And obviously do not "load test" services you do not own (you can use Fortio for very low qps e2e availability/reachability testing though, like `-c 1 -qps 5 -t 0`).
 
 #### My histogram graphs are blocky / not many data points ?
 
