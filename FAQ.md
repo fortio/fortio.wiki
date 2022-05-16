@@ -44,6 +44,8 @@ If using the command line, don't forget to use `-a` to auto save the json result
 
 Please be responsible and not use Fortio across internet links you do not own or pay for. Fortio is mean for local/nearby (network wise) testing of your high performance services, not over slow internet or vpn or shared links that would get swamped when using high qps. And obviously do not "load test" services you do not own (you can use Fortio for very low qps e2e availability/reachability testing though, like `-c 1 -qps 5 -t 0`).
 
+Newer features and flags are also recommended: `-uniform` to spread the requests in time across the connections and `-nocatchup` for long runs avoid ever exceeding the target `-qps`.
+
 #### My histogram graphs are blocky / not many data points ?
 
 This question is a subset of the above, you need to pass the histogram resolution that matches the range of response time your environment produces otherwise if you have a low latency it may all fall in the default 1ms bucket resolution. A rule of thumb would be to use 1/10th of you average latency, so for 1ms use `-r 0.0001` (the resolution unit is in SI seconds)
