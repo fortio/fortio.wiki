@@ -46,6 +46,8 @@ Please be responsible and not use Fortio across internet links you do not own or
 
 Newer features and flags are also recommended: `-uniform` to spread the requests in time across the connections and `-nocatchup` for long runs avoid ever exceeding the target `-qps`.
 
+Note that if you have extremely low latency services being tested (lucky you!) then also change `-r` for the histogram resolution to match for instance if most of the data is around 1ms latency you'd use `-r 0.0001` (1/10th ms instead of the default 1ms). Note though at these latencies, client environment, go code behavior etc will likely have an impact on any end to end latency you obtain, the default values come from a sweat spot of typical good but not exceptional service, eg with latencies in 10-100ms range.
+
 #### My histogram graphs are blocky / not many data points ?
 
 This question is a subset of the above, you need to pass the histogram resolution that matches the range of response time your environment produces otherwise if you have a low latency it may all fall in the default 1ms bucket resolution. A rule of thumb would be to use 1/10th of you average latency, so for 1ms use `-r 0.0001` (the resolution unit is in SI seconds)
