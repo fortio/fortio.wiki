@@ -84,3 +84,7 @@ If you see something like
 Error parsing reference: "fortio/fortio.build:v5 as build" is not a valid repository/tag
 ```
 it means your docker version is too old to understand [multistage builds](https://docs.docker.com/develop/develop-images/multistage-build/). Please [upgrade](https://www.docker.com/community-edition#/download) to docker CE 17.05 or newer.
+
+#### Is there a Helm Chart or sample deployment
+
+Yes see [github.com/fortio/fortio-demo-chart](https://github.com/fortio/fortio-demo-chart#fortio-demo-chart) and [github.com/fortio/demo-deployment](https://github.com/fortio/demo-deployment) that runs https://demo.fortio.org and https://debug.fortio.org/
