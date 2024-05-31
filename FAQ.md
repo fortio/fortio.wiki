@@ -48,6 +48,20 @@ Newer features and flags are also recommended: `-uniform` to spread the requests
 
 Note that if you have extremely low latency services being tested (lucky you!) then also change `-r` for the histogram resolution to match for instance if most of the data is around 1ms latency you'd use `-r 0.0001` (1/10th ms instead of the default 1ms). Note though at these latencies, client environment, go code behavior etc will likely have an impact on any end to end latency you obtain, the default values come from a sweat spot of typical good but not exceptional service, eg with latencies in 10-100ms range.
 
+#### I want to test a large number of connections
+
+When using a large number of connections you probably need to revert to using `-sequential-warmup` to avoid a flood to the server which leads to timeouts. For instance this should work to test 10,000 connections:
+```shell
+$ fortio server &
+$ fortio load -t 30s -qps 30000 -c 10000 -uniform -sequential-warmup http://localhost:8080
+[...]
+Sockets used: 10000 (for perfect keepalive, would be 10000)
+IP addresses distribution:
+127.0.0.1:8080: 10000
+Code 200 : 900000 (100.0 %)
+All done 900000 calls (plus 10000 warmup) 0.399 ms avg, 29668.7 qps
+```
+
 #### My histogram graphs are blocky / not many data points ?
 
 This question is a subset of the above, you need to pass the histogram resolution that matches the range of response time your environment produces otherwise if you have a low latency it may all fall in the default 1ms bucket resolution. A rule of thumb would be to use 1/10th of you average latency, so for 1ms use `-r 0.0001` (the resolution unit is in SI seconds)
