@@ -54,6 +54,7 @@ When using a large number of connections you probably need to revert to using `-
 ```shell
 $ fortio server &
 $ fortio load -t 30s -qps 30000 -c 10000 -uniform -sequential-warmup http://localhost:8080
+Starting at 30000 qps with 10000 thread(s) [gomax 11] for 30s : 90 calls each (total 900000)
 [...]
 Sockets used: 10000 (for perfect keepalive, would be 10000)
 IP addresses distribution:
