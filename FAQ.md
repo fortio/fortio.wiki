@@ -67,6 +67,8 @@ All done 900000 calls (plus 10000 warmup) 0.399 ms avg, 29668.7 qps
 
 This question is a subset of the above, you need to pass the histogram resolution that matches the range of response time your environment produces otherwise if you have a low latency it may all fall in the default 1ms bucket resolution. A rule of thumb would be to use 1/10th of you average latency, so for 1ms use `-r 0.0001` (the resolution unit is in SI seconds)
 
+Also note that if you know of a minimal latency, use `-offset` to subtract it from the data so the histogram buckets are better used.
+
 #### How do I start the http server on port 80?
 ```
 sudo setcap 'cap_net_bind_service=+ep' `which fortio`
